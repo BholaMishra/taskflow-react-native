@@ -1,4 +1,4 @@
-package com.TapzaCare
+package com.taskflow
 
 import android.app.Application
 import com.facebook.react.PackageList

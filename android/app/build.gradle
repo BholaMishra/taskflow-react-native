@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.TapzaCare"
+    namespace "com.taskflow"
     defaultConfig {
-        applicationId "com.TapzaCare"
+        applicationId "com.taskflow"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -94,10 +94,10 @@ android {
     }
 
     release {
-        storeFile file(MYAPP_UPLOAD_STORE_FILE)
-        storePassword MYAPP_UPLOAD_STORE_PASSWORD
-        keyAlias MYAPP_UPLOAD_KEY_ALIAS
-        keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+        storeFile file(MYAPP_RELEASE_STORE_FILE)
+        storePassword MYAPP_RELEASE_STORE_PASSWORD
+        keyAlias MYAPP_RELEASE_KEY_ALIAS
+        keyPassword MYAPP_RELEASE_KEY_PASSWORD
     }
 }
 
@@ -116,8 +116,8 @@ android {
         }
         release {
     signingConfig signingConfigs.release
-    minifyEnabled true
-    shrinkResources true
+    minifyEnabled false
+    shrinkResources false
     proguardFiles getDefaultProguardFile(
         "proguard-android-optimize.txt"
     ), "proguard-rules.pro"
@@ -128,6 +128,7 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    implementation("androidx.core:core-splashscreen:1.0.1")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
